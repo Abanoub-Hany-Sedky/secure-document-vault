@@ -1,4 +1,16 @@
-venv/
+# Sensitive files
 .env
-__pycache__/
+key.pem
+cert.pem
+private_key.pem
+public_key.pem
+
+# Uploads
 uploads/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/

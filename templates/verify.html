@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Verify Integrity — SecureVault{% endblock %}
+
+{% block nav %}
+<nav>
+    <a href="/dashboard?token={{ request.args.get('token') }}" class="nav-brand">SECUREVAULT</a>
+    <div class="nav-links">
+        <a href="/dashboard?token={{ request.args.get('token') }}">Dashboard</a>
+        <a href="/logout" class="danger">Logout</a>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="card fade-in">
+
+    <div class="page-title">Integrity Check</div>
+    <div class="page-sub">// SHA-256 HASH VERIFICATION</div>
+
+    {% if result == "valid" %}
+        <div class="alert alert-success">
+            &#10003; &nbsp; Document is authentic and untampered
+        </div>
+    {% elif result == "invalid" %}
+        <div class="alert alert-danger">
+            &#9888; &nbsp; Hash mismatch — file may have been modified
+        </div>
+    {% elif result == "not_found" %}
+        <div class="alert alert-warning">
+            &#9888; &nbsp; Document not found in database or storage
+        </div>
+    {% endif %}
+
+    <form method="POST" action="/verify?token={{ request.args.get('token') }}">
+
+        <div class="field">
+            <label>Stored Filename</label>
+            <input type="text" name="filename" placeholder="e.g. report.pdf" required autofocus>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+            &#128269; &nbsp; Run Integrity Check
+        </button>
+
+    </form>
+
+    <div style="margin-top:1rem;">
+        <a href="/dashboard?token={{ request.args.get('token') }}" class="btn btn-ghost btn-full">
+            &larr; &nbsp; Back to Dashboard
+        </a>
+    </div>
+
+</div>
+{% endblock %}

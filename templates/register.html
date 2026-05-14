@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Register — SecureVault{% endblock %}
+
+{% block content %}
+<div class="card fade-in">
+
+    <div class="page-title">Create Account</div>
+    <div class="page-sub">// NEW USER REGISTRATION</div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" autocomplete="off">
+
+        <div class="field">
+            <label>Full Name</label>
+            <input type="text" name="fullname" placeholder="John Doe" required autofocus>
+        </div>
+
+        <div class="field">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="user@domain.com" required>
+        </div>
+
+        <div class="field">
+            <label>Password</label>
+            <div class="input-wrap">
+                <input type="password" name="password" id="pw1" placeholder="Min 8 chars, uppercase, number, symbol" required>
+                <button type="button" class="eye-btn" onclick="togglePassword('pw1', this)">👁</button>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Confirm Password</label>
+            <div class="input-wrap">
+                <input type="password" name="confirm_password" id="pw2" placeholder="••••••••" required>
+                <button type="button" class="eye-btn" onclick="togglePassword('pw2', this)">👁</button>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top:0.5rem;">
+            &#8594; &nbsp; Register
+        </button>
+
+    </form>
+
+    <div style="text-align:center; margin-top:1.5rem;">
+        <a href="/login" class="link">&larr; Already have an account?</a>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel — SecureVault{% endblock %}
+
+{% block nav %}
+<nav>
+    <a href="/dashboard?token={{ token }}" class="nav-brand">SECUREVAULT</a>
+    <div class="nav-links">
+        <a href="/dashboard?token={{ token }}">Dashboard</a>
+        <a href="/audit?token={{ token }}">Audit Logs</a>
+        <a href="/logout" class="danger">Logout</a>
+    </div>
+</nav>
+{% endblock %}
+
+{% block main_class %}full{% endblock %}
+
+{% block content %}
+<div class="card card-full fade-in" style="margin:0 auto;">
+
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.5rem; flex-wrap:wrap; gap:1rem;">
+        <div>
+            <div class="page-title">Admin Control Panel</div>
+            <div class="page-sub">// FULL SYSTEM ACCESS · HANDLE WITH CARE</div>
+        </div>
+        <span class="badge badge-admin">ADMIN</span>
+    </div>
+
+    <div class="alert alert-danger" style="margin-bottom:2rem;">
+        &#9888; &nbsp; All actions in this panel are recorded in the audit log
+    </div>
+
+    <!-- USERS -->
+    <div class="section-title">Users &nbsp;({{ users|length }})</div>
+    <div class="tbl-wrap" style="margin-bottom:2rem;">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Change Role</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for u in users %}
+            <tr>
+                <td class="mono">{{ u[0] }}</td>
+                <td>{{ u[1] }}</td>
+                <td class="mono">{{ u[2] }}</td>
+                <td>
+                    {% if u[3] == 'admin' %}
+                        <span class="badge badge-admin">admin</span>
+                    {% elif u[3] == 'manager' %}
+                        <span class="badge badge-manager">manager</span>
+                    {% else %}
+                        <span class="badge badge-user">user</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                        <a href="/admin/change_role/{{ u[0] }}/admin?token={{ token }}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Make {{ u[1] }} an Admin?')">Admin</a>
+                        <a href="/admin/change_role/{{ u[0] }}/manager?token={{ token }}"
+                           class="btn btn-warn btn-sm"
+                           onclick="return confirm('Make {{ u[1] }} a Manager?')">Manager</a>
+                        <a href="/admin/change_role/{{ u[0] }}/user?token={{ token }}"
+                           class="btn btn-ghost btn-sm">User</a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- DOCUMENTS -->
+    <div class="section-title">All Documents &nbsp;({{ documents|length }})</div>
+    <div class="tbl-wrap" style="margin-bottom:2rem;">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Owner ID</th>
+                    <th>Filename</th>
+                    <th>Size</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for d in documents %}
+            <tr>
+                <td class="mono">{{ d[0] }}</td>
+                <td class="mono">{{ d[1] }}</td>
+                <td class="mono">{{ d[2] }}</td>
+                <td class="mono">{{ d[3] }} B</td>
+                <td>
+                    <a href="/admin/delete_doc/{{ d[0] }}?token={{ token }}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Permanently delete this document?')">
+                        &#x2715; Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div>
+        <a href="/dashboard?token={{ token }}" class="btn btn-ghost btn-sm">
+            &larr; Back to Dashboard
+        </a>
+    </div>
+
+</div>
+{% endblock %}

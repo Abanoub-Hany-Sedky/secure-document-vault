@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Upload — SecureVault{% endblock %}
+
+{% block nav %}
+<nav>
+    <a href="/dashboard?token={{ request.args.get('token') }}" class="nav-brand">SECUREVAULT</a>
+    <div class="nav-links">
+        <a href="/dashboard?token={{ request.args.get('token') }}">Dashboard</a>
+        <a href="/documents?token={{ request.args.get('token') }}">Documents</a>
+        <a href="/logout" class="danger">Logout</a>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="card fade-in">
+
+    <div class="page-title">Upload Document</div>
+    <div class="page-sub">// AES-256 ENCRYPTED · RSA SIGNED</div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="/upload?token={{ request.args.get('token') }}" enctype="multipart/form-data">
+
+        <div class="field">
+            <label>Select File</label>
+            <input type="file" name="document" required>
+        </div>
+
+        <div style="
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.25rem;
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            color: var(--text-dim);
+            letter-spacing: 0.05em;
+            line-height: 1.8;
+        ">
+            Allowed: PDF · DOCX · TXT · PNG · JPG · JPEG<br>
+            Max size: 5 MB
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+            &#8679; &nbsp; Upload Securely
+        </button>
+
+    </form>
+
+    <div style="margin-top: 1rem;">
+        <a href="{{ url_for('documents.dashboard', token=request.args.get('token')) }}" class="btn btn-ghost btn-full">
+            &larr; &nbsp; Back to Dashboard
+        </a>
+    </div>
+
+</div>
+{% endblock %}

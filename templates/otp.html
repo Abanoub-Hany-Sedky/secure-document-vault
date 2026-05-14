@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}OTP Verification — SecureVault{% endblock %}
+
+{% block content %}
+<div class="card fade-in">
+
+    <div class="page-title">Two-Factor Auth</div>
+    <div class="page-sub">// OTP VERIFICATION REQUIRED</div>
+
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <div style="
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 1rem 1.25rem;
+        margin-bottom: 1.5rem;
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        color: var(--text-dim);
+    ">
+        Code sent to &nbsp;<span style="color: var(--accent);">{{ email }}</span>
+    </div>
+
+    <form method="POST">
+        <div class="field">
+            <label>Enter 6-Digit Code</label>
+            <input
+                type="text"
+                name="otp"
+                class="otp-input"
+                placeholder="______"
+                maxlength="6"
+                pattern="\d{6}"
+                inputmode="numeric"
+                required
+                autofocus
+            >
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top:1rem;">
+            &#8594; &nbsp; Verify Code
+        </button>
+    </form>
+
+    <div style="text-align:center; margin-top:1.5rem;">
+        <a href="/login" class="link">&larr; Back to login</a>
+    </div>
+
+</div>
+{% endblock %}

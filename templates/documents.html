@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Documents — SecureVault{% endblock %}
+
+{% block nav %}
+<nav>
+    <a href="/dashboard?token={{ request.args.get('token') }}" class="nav-brand">SECUREVAULT</a>
+    <div class="nav-links">
+        <a href="/dashboard?token={{ request.args.get('token') }}">Dashboard</a>
+        <a href="/upload?token={{ request.args.get('token') }}">Upload</a>
+        <a href="/logout" class="danger">Logout</a>
+    </div>
+</nav>
+{% endblock %}
+
+{% block main_class %}full{% endblock %}
+
+{% block content %}
+<div class="card card-full fade-in" style="margin: 0 auto;">
+
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2rem; flex-wrap:wrap; gap:1rem;">
+        <div>
+            <div class="page-title">My Documents</div>
+            <div class="page-sub">// {{ documents|length }} FILE(S) STORED</div>
+        </div>
+        <a href="/upload?token={{ request.args.get('token') }}" class="btn btn-primary btn-sm">
+            &#43; &nbsp; Upload New
+        </a>
+    </div>
+
+    {% if documents %}
+    <div class="tbl-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Original Name</th>
+                    <th>Stored As</th>
+                    <th>Size</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for doc in documents %}
+            <tr>
+                <td class="mono">{{ doc[0] }}</td>
+                <td>{{ doc[2] }}</td>
+                <td class="mono">{{ doc[1] }}</td>
+                <td class="mono">{{ doc[4] }} B</td>
+                <td>
+                    <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                        <a href="/download/{{ doc[2] }}?token={{ request.args.get('token') }}"
+                           class="btn btn-success btn-sm">&#8595; Download</a>
+                        <a href="/delete/{{ doc[0] }}?token={{ request.args.get('token') }}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Delete this document?')">&#x2715; Delete</a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div style="
+        text-align: center;
+        padding: 3rem 1rem;
+        background: var(--surface2);
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+        font-family: var(--mono);
+        color: var(--text-dim);
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+    ">
+        NO DOCUMENTS FOUND<br>
+        <a href="/upload?token={{ request.args.get('token') }}" class="link" style="margin-top:0.75rem; display:inline-block;">
+            Upload your first document &rarr;
+        </a>
+    </div>
+    {% endif %}
+
+    <div style="margin-top:1.5rem;">
+        <a href="{{ url_for('documents.dashboard', token=request.args.get('token')) }}" class="btn btn-ghost btn-sm">
+            &larr; Back to Dashboard
+        </a>
+    </div>
+
+</div>
+{% endblock %}

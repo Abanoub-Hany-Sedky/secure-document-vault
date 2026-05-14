@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Audit Logs — SecureVault{% endblock %}
+
+{% block nav %}
+<nav>
+    <a href="/dashboard?token={{ request.args.get('token') }}" class="nav-brand">SECUREVAULT</a>
+    <div class="nav-links">
+        <a href="/dashboard?token={{ request.args.get('token') }}">Dashboard</a>
+        <a href="/admin?token={{ request.args.get('token') }}">Admin</a>
+        <a href="/logout" class="danger">Logout</a>
+    </div>
+</nav>
+{% endblock %}
+
+{% block main_class %}full{% endblock %}
+
+{% block content %}
+<div class="card card-full fade-in" style="margin:0 auto;">
+
+    <div style="margin-bottom:2rem;">
+        <div class="page-title">Audit Log</div>
+        <div class="page-sub">// IMMUTABLE SYSTEM ACTIVITY RECORD &nbsp;·&nbsp; {{ logs|length }} ENTRIES</div>
+    </div>
+
+    {% if logs %}
+    <div class="tbl-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>Action</th>
+                    <th>Document</th>
+                    <th>Timestamp</th>
+                    <th>IP Address</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for log in logs %}
+            <tr>
+                <td class="mono">{{ log[1] }}</td>
+                <td>
+                    {% set action = log[2] %}
+                    {% if 'DELETE' in action %}
+                        <span style="color:var(--red); font-family:var(--mono); font-size:0.75rem;">{{ action }}</span>
+                    {% elif 'LOGIN' in action %}
+                        <span style="color:var(--green); font-family:var(--mono); font-size:0.75rem;">{{ action }}</span>
+                    {% elif 'UPLOAD' in action %}
+                        <span style="color:var(--accent); font-family:var(--mono); font-size:0.75rem;">{{ action }}</span>
+                    {% elif 'VERIFY' in action %}
+                        <span style="color:var(--yellow); font-family:var(--mono); font-size:0.75rem;">{{ action }}</span>
+                    {% else %}
+                        <span style="font-family:var(--mono); font-size:0.75rem;">{{ action }}</span>
+                    {% endif %}
+                </td>
+                <td class="mono">{{ log[3] or '—' }}</td>
+                <td class="mono" style="font-size:0.75rem; color:var(--text-dim);">{{ log[4] }}</td>
+                <td class="mono" style="font-size:0.75rem; color:var(--text-dim);">{{ log[5] or '—' }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div style="
+        text-align:center;
+        padding: 3rem;
+        background: var(--surface2);
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+        font-family: var(--mono);
+        color: var(--text-dim);
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+    ">
+        NO AUDIT ENTRIES FOUND
+    </div>
+    {% endif %}
+
+    <div style="margin-top:1.5rem;">
+        <a href="/admin?token={{ request.args.get('token') }}" class="btn btn-ghost btn-sm">
+            &larr; Back to Admin
+        </a>
+    </div>
+
+</div>
+{% endblock %}
